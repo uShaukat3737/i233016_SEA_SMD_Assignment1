@@ -25,9 +25,7 @@ Run lint and typecheck before declaring any task done.
 
 ## Navigation & Routing
 
-- Use **Expo Router** for all navigation. Routes live in `src/app/` — every file there is a screen, `_layout.tsx` files define navigators. Keep non-route code (components, hooks, utils) outside `src/app/`.
-- Import `Link`, `router`, and `useLocalSearchParams` from `expo-router`.
-- Docs: https://docs.expo.dev/router/introduction.md
+- **Do not add Expo Router or any navigation library.** The assignment brief penalises navigation code and side/bottom bars. Views are switched with `useState` in `App.js` using the `VIEWS` constant.
 
 ## Building with EAS
 
