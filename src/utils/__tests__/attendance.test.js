@@ -1,4 +1,9 @@
-import { attendancePercent, attendanceStatus } from '../attendance';
+import {
+  attendancePercent,
+  attendanceStatus,
+  classesCanMiss,
+  classesToRecover,
+} from '../attendance';
 import { STATUS } from '../../constants/rules';
 
 describe('attendancePercent', () => {
@@ -26,5 +31,31 @@ describe('attendanceStatus', () => {
 
   it('is safe before any class is held', () => {
     expect(attendanceStatus({ conducted: 0, attended: 0 })).toBe(STATUS.SAFE);
+  });
+});
+
+describe('classesCanMiss', () => {
+  it('returns 0 when already below the minimum', () => {
+    expect(classesCanMiss({ conducted: 10, attended: 7 })).toBe(0);
+  });
+
+  it('returns 0 when exactly at the minimum', () => {
+    expect(classesCanMiss({ conducted: 10, attended: 8 })).toBe(0);
+  });
+
+  it('counts how many absences keep attendance at or above the minimum', () => {
+    // 24 / 30 = 80% after missing 2 more
+    expect(classesCanMiss({ conducted: 28, attended: 24 })).toBe(2);
+  });
+});
+
+describe('classesToRecover', () => {
+  it('returns 0 when not below the minimum', () => {
+    expect(classesToRecover({ conducted: 10, attended: 9 })).toBe(0);
+  });
+
+  it('counts consecutive classes needed to get back to the minimum', () => {
+    // 6/10 -> 14/18 = 77.7% -> 16/20 = 80%
+    expect(classesToRecover({ conducted: 10, attended: 6 })).toBe(10);
   });
 });
