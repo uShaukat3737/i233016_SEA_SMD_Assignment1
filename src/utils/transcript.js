@@ -1,6 +1,4 @@
-import { GRADE_SCALE } from '../constants/rules';
-
-const FAIL = 'F';
+import { FAIL_GRADE, GRADE_SCALE } from '../constants/rules';
 
 // EPSILON nudges values like 1.665 that floats store as 1.66499... so they round up correctly.
 const round2 = (value) => Math.round((value + Number.EPSILON) * 100) / 100;
@@ -22,5 +20,5 @@ export const cgpa = (transcript) => sgpa(transcript.flatMap((semester) => semest
 export const completedCodes = (transcript) =>
   transcript
     .flatMap((semester) => semester.courses)
-    .filter((c) => c.grade !== FAIL)
+    .filter((c) => c.grade !== FAIL_GRADE)
     .map((c) => c.code);

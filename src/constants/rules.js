@@ -4,6 +4,8 @@ export const CAUTION_ATTENDANCE = 85;
 export const STATUS = { SAFE: 'safe', CAUTION: 'caution', RISK: 'risk' };
 
 // Absolute grading scale, highest first. `min` is the lowest percentage for the grade.
+export const FAIL_GRADE = 'F';
+
 export const GRADE_SCALE = [
   { letter: 'A', min: 86, points: 4.0 },
   { letter: 'A-', min: 82, points: 3.67 },

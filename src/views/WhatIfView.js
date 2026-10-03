@@ -52,9 +52,9 @@ export const WhatIfView = ({ courses, onBack, onNavigate }) => {
         <EmptyState
           icon="🎯"
           title="Nothing to plan yet"
-          message="Add a course first, then set a target grade."
-          actionLabel="Add a course"
-          onAction={() => onNavigate(VIEWS.ADD_COURSE)}
+          message="Register for a course first, then set a target grade."
+          actionLabel="Go to registration"
+          onAction={() => onNavigate(VIEWS.REGISTRATION)}
         />
       </View>
     );

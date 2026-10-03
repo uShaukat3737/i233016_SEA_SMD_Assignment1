@@ -1,6 +1,9 @@
 export const VIEWS = {
   DASHBOARD: 'dashboard',
   COURSES: 'courses',
-  ADD_COURSE: 'addCourse',
+  REGISTRATION: 'registration',
+  TRANSCRIPT: 'transcript',
+  FEES: 'fees',
+  FEEDBACK: 'feedback',
   WHAT_IF: 'whatIf',
 };

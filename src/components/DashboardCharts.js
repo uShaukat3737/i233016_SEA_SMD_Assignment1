@@ -2,8 +2,9 @@ import { useWindowDimensions } from 'react-native';
 import { BarChart, LineChart, PieChart } from 'react-native-chart-kit';
 import { MIN_ATTENDANCE } from '../constants/rules';
 import { COLORS, SPACING, STATUS_META } from '../constants/theme';
-import { PAST_SEMESTERS } from '../data/semesters';
+import { TRANSCRIPT } from '../data/transcript';
 import { attendancePercent, attendanceStatus } from '../utils/attendance';
+import { sgpa } from '../utils/transcript';
 import { ChartCard } from './ChartCard';
 
 const CHART_HEIGHT = 220;
@@ -21,6 +22,14 @@ const chartConfig = {
 };
 
 const sgpaConfig = { ...chartConfig, decimalPlaces: 2 };
+
+// 'Fall 2023' -> 'F23' so labels fit on a phone.
+const shortTerm = (term) => {
+  const [season, year] = term.split(' ');
+  return season[0] + year.slice(-2);
+};
+
+const PAST_SEMESTERS = TRANSCRIPT.map((s) => ({ term: shortTerm(s.term), sgpa: sgpa(s.courses) }));
 
 export const DashboardCharts = ({ courses, counts, projected }) => {
   const { width } = useWindowDimensions();

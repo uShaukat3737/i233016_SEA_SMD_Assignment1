@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { FlatList, LayoutAnimation, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, LayoutAnimation, StyleSheet, Text, View } from 'react-native';
 import { ChipGroup } from '../components/ChipGroup';
 import { CourseCard } from '../components/CourseCard';
 import { EmptyState } from '../components/EmptyState';
 import { Header } from '../components/Header';
+import { SearchBar } from '../components/SearchBar';
 import { STATUS } from '../constants/rules';
-import { COLORS, RADIUS, SPACING, STATUS_META } from '../constants/theme';
+import { COLORS, SPACING, STATUS_META } from '../constants/theme';
 import { VIEWS } from '../constants/views';
 import { ALL, filterCourses, sortCourses } from '../utils/courseList';
 import { statusCounts } from '../utils/summary';
@@ -29,7 +30,7 @@ const filterOptions = (courses) => {
   ];
 };
 
-export const CoursesView = ({ courses, onBack, onNavigate, onMarkClass, onDeleteCourse }) => {
+export const CoursesView = ({ courses, onBack, onNavigate, onMarkClass }) => {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState(ALL);
   const [sortKey, setSortKey] = useState('attendance');
@@ -47,9 +48,9 @@ export const CoursesView = ({ courses, onBack, onNavigate, onMarkClass, onDelete
       <EmptyState
         icon="📭"
         title="No courses yet"
-        message="Add a course to start tracking attendance."
-        actionLabel="Add a course"
-        onAction={() => onNavigate(VIEWS.ADD_COURSE)}
+        message="Register for courses to start tracking attendance."
+        actionLabel="Go to registration"
+        onAction={() => onNavigate(VIEWS.REGISTRATION)}
       />
     ) : (
       <EmptyState
@@ -67,16 +68,7 @@ export const CoursesView = ({ courses, onBack, onNavigate, onMarkClass, onDelete
   return (
     <View style={styles.container}>
       <Header title="My courses" subtitle="Tap Present/Absent after each class" onBack={onBack} />
-      <TextInput
-        style={styles.search}
-        value={search}
-        onChangeText={setSearch}
-        placeholder="Search by code or title"
-        placeholderTextColor={COLORS.muted}
-        autoCorrect={false}
-        clearButtonMode="while-editing"
-        returnKeyType="search"
-      />
+      <SearchBar value={search} onChangeText={setSearch} placeholder="Search by code or title" />
       <ChipGroup options={filterOptions(courses)} selected={statusFilter} onSelect={setStatusFilter} />
       <View style={styles.sortRow}>
         <Text style={styles.sortLabel}>Sort</Text>
@@ -93,7 +85,6 @@ export const CoursesView = ({ courses, onBack, onNavigate, onMarkClass, onDelete
             expanded={item.id === expandedId}
             onToggle={toggleExpanded}
             onMark={onMarkClass}
-            onDelete={onDeleteCourse}
           />
         )}
         ListEmptyComponent={emptyState}
@@ -106,17 +97,6 @@ export const CoursesView = ({ courses, onBack, onNavigate, onMarkClass, onDelete
 
 const styles = StyleSheet.create({
   container: { flex: 1, paddingHorizontal: SPACING.lg },
-  search: {
-    backgroundColor: COLORS.card,
-    borderRadius: RADIUS.sm,
-    borderWidth: 1,
-    borderColor: COLORS.border,
-    paddingHorizontal: SPACING.md,
-    paddingVertical: 10,
-    fontSize: 15,
-    color: COLORS.text,
-    marginBottom: SPACING.sm,
-  },
   sortRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
   sortLabel: { fontSize: 13, fontWeight: '600', color: COLORS.muted },
   sortChips: { flex: 1 },

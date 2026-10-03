@@ -5,9 +5,10 @@ import { attendanceAdvice, attendancePercent, attendanceStatus } from '../utils/
 import { scoreSoFar } from '../utils/grades';
 import { AppButton } from './AppButton';
 import { AssessmentRow } from './AssessmentRow';
+import { ProgressMeter } from './ProgressMeter';
 import { StatusBadge } from './StatusBadge';
 
-export const CourseCard = ({ course, expanded, onToggle, onMark, onDelete }) => {
+export const CourseCard = ({ course, expanded, onToggle, onMark }) => {
   const percent = attendancePercent(course);
   const status = attendanceStatus(course);
   const { color } = STATUS_META[status];
@@ -27,13 +28,12 @@ export const CourseCard = ({ course, expanded, onToggle, onMark, onDelete }) => 
         <Text style={[styles.percent, { color }]}>{percent}%</Text>
       </View>
 
-      <View style={styles.track}>
-        <View style={[styles.fill, { width: `${percent}%`, backgroundColor: color }]} />
-        <View style={[styles.marker, { left: `${MIN_ATTENDANCE}%` }]} />
+      <View style={styles.meter}>
+        <ProgressMeter percent={percent} color={color} markerAt={MIN_ATTENDANCE} />
       </View>
 
       <View style={styles.meta}>
-        <StatusBadge status={status} />
+        <StatusBadge {...STATUS_META[status]} />
         <Text style={styles.classes}>
           {course.attended}/{course.conducted} classes
         </Text>
@@ -58,9 +58,6 @@ export const CourseCard = ({ course, expanded, onToggle, onMark, onDelete }) => 
           {course.assessments.map((assessment) => (
             <AssessmentRow key={assessment.name} assessment={assessment} />
           ))}
-          <Pressable onPress={() => onDelete(course.id)} hitSlop={8}>
-            <Text style={styles.remove}>Remove course</Text>
-          </Pressable>
         </View>
       )}
       <Text style={styles.hint}>{expanded ? 'Tap to collapse' : 'Tap for marks breakdown'}</Text>
@@ -80,15 +77,7 @@ const styles = StyleSheet.create({
   code: { fontSize: 12, fontWeight: '700', color: COLORS.muted },
   title: { fontSize: 16, fontWeight: '600', color: COLORS.text, marginTop: 2 },
   percent: { fontSize: 24, fontWeight: '800' },
-  track: {
-    height: 8,
-    borderRadius: RADIUS.pill,
-    backgroundColor: COLORS.border,
-    marginTop: SPACING.md,
-    overflow: 'hidden',
-  },
-  fill: { height: '100%', borderRadius: RADIUS.pill },
-  marker: { position: 'absolute', top: 0, bottom: 0, width: 2, backgroundColor: COLORS.text },
+  meter: { marginTop: SPACING.md },
   meta: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -106,6 +95,5 @@ const styles = StyleSheet.create({
     borderTopColor: COLORS.border,
   },
   section: { fontSize: 14, fontWeight: '700', color: COLORS.text, marginBottom: SPACING.xs },
-  remove: { color: COLORS.risk, fontWeight: '600', marginTop: SPACING.md },
   hint: { fontSize: 12, color: COLORS.muted, marginTop: SPACING.sm, textAlign: 'center' },
 });

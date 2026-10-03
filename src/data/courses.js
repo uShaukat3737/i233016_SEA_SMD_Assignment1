@@ -1,4 +1,4 @@
-// Weighting template given to every newly added course (nothing graded yet).
+// Weighting template given to every newly registered course (nothing graded yet).
 export const DEFAULT_ASSESSMENTS = [
   { name: 'Quizzes', weight: 10, obtained: 0, total: 10, done: false },
   { name: 'Assignments', weight: 10, obtained: 0, total: 10, done: false },
@@ -11,6 +11,7 @@ export const SEED_COURSES = [
   {
     id: 'c1',
     code: 'CS318',
+    slot: { days: ['Mon', 'Wed'], time: '08:30' },
     title: 'Software for Mobile Devices',
     creditHours: 3,
     conducted: 20,
@@ -26,6 +27,7 @@ export const SEED_COURSES = [
   {
     id: 'c2',
     code: 'CS301',
+    slot: { days: ['Tue', 'Thu'], time: '08:30' },
     title: 'Operating Systems',
     creditHours: 3,
     conducted: 20,
@@ -41,6 +43,7 @@ export const SEED_COURSES = [
   {
     id: 'c3',
     code: 'CS302',
+    slot: { days: ['Mon', 'Wed'], time: '10:00' },
     title: 'Design and Analysis of Algorithms',
     creditHours: 3,
     conducted: 19,
@@ -56,6 +59,7 @@ export const SEED_COURSES = [
   {
     id: 'c4',
     code: 'MT205',
+    slot: { days: ['Tue', 'Thu'], time: '11:30' },
     title: 'Probability and Statistics',
     creditHours: 3,
     conducted: 20,
@@ -71,6 +75,7 @@ export const SEED_COURSES = [
   {
     id: 'c5',
     code: 'SS152',
+    slot: { days: ['Fri'], time: '08:30' },
     title: 'Technical Writing',
     creditHours: 2,
     conducted: 13,
@@ -84,6 +89,7 @@ export const SEED_COURSES = [
   {
     id: 'c6',
     code: 'CL318',
+    slot: { days: ['Fri'], time: '14:30' },
     title: 'Mobile Devices Lab',
     creditHours: 1,
     conducted: 10,
