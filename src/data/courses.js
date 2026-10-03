@@ -1,0 +1,97 @@
+// Weighting template given to every newly added course (nothing graded yet).
+export const DEFAULT_ASSESSMENTS = [
+  { name: 'Quizzes', weight: 10, obtained: 0, total: 10, done: false },
+  { name: 'Assignments', weight: 10, obtained: 0, total: 10, done: false },
+  { name: 'Mid 1', weight: 15, obtained: 0, total: 50, done: false },
+  { name: 'Mid 2', weight: 15, obtained: 0, total: 50, done: false },
+  { name: 'Final', weight: 50, obtained: 0, total: 100, done: false },
+];
+
+export const SEED_COURSES = [
+  {
+    id: 'c1',
+    code: 'CS318',
+    title: 'Software for Mobile Devices',
+    creditHours: 3,
+    conducted: 20,
+    attended: 19,
+    assessments: [
+      { name: 'Quizzes', weight: 10, obtained: 9, total: 10, done: true },
+      { name: 'Assignments', weight: 10, obtained: 8, total: 10, done: true },
+      { name: 'Mid 1', weight: 15, obtained: 41, total: 50, done: true },
+      { name: 'Mid 2', weight: 15, obtained: 0, total: 50, done: false },
+      { name: 'Final', weight: 50, obtained: 0, total: 100, done: false },
+    ],
+  },
+  {
+    id: 'c2',
+    code: 'CS301',
+    title: 'Operating Systems',
+    creditHours: 3,
+    conducted: 20,
+    attended: 15,
+    assessments: [
+      { name: 'Quizzes', weight: 10, obtained: 5, total: 10, done: true },
+      { name: 'Assignments', weight: 10, obtained: 7, total: 10, done: true },
+      { name: 'Mid 1', weight: 15, obtained: 27, total: 50, done: true },
+      { name: 'Mid 2', weight: 15, obtained: 0, total: 50, done: false },
+      { name: 'Final', weight: 50, obtained: 0, total: 100, done: false },
+    ],
+  },
+  {
+    id: 'c3',
+    code: 'CS302',
+    title: 'Design and Analysis of Algorithms',
+    creditHours: 3,
+    conducted: 19,
+    attended: 16,
+    assessments: [
+      { name: 'Quizzes', weight: 10, obtained: 7, total: 10, done: true },
+      { name: 'Assignments', weight: 10, obtained: 9, total: 10, done: true },
+      { name: 'Mid 1', weight: 15, obtained: 33, total: 50, done: true },
+      { name: 'Mid 2', weight: 15, obtained: 0, total: 50, done: false },
+      { name: 'Final', weight: 50, obtained: 0, total: 100, done: false },
+    ],
+  },
+  {
+    id: 'c4',
+    code: 'MT205',
+    title: 'Probability and Statistics',
+    creditHours: 3,
+    conducted: 20,
+    attended: 18,
+    assessments: [
+      { name: 'Quizzes', weight: 10, obtained: 6, total: 10, done: true },
+      { name: 'Assignments', weight: 10, obtained: 10, total: 10, done: true },
+      { name: 'Mid 1', weight: 15, obtained: 38, total: 50, done: true },
+      { name: 'Mid 2', weight: 15, obtained: 0, total: 50, done: false },
+      { name: 'Final', weight: 50, obtained: 0, total: 100, done: false },
+    ],
+  },
+  {
+    id: 'c5',
+    code: 'SS152',
+    title: 'Technical Writing',
+    creditHours: 2,
+    conducted: 13,
+    attended: 10,
+    assessments: [
+      { name: 'Assignments', weight: 30, obtained: 22, total: 30, done: true },
+      { name: 'Mid', weight: 20, obtained: 0, total: 40, done: false },
+      { name: 'Final', weight: 50, obtained: 0, total: 100, done: false },
+    ],
+  },
+  {
+    id: 'c6',
+    code: 'CL318',
+    title: 'Mobile Devices Lab',
+    creditHours: 1,
+    conducted: 10,
+    attended: 10,
+    assessments: [
+      { name: 'Lab Tasks', weight: 25, obtained: 23, total: 25, done: true },
+      { name: 'Project', weight: 25, obtained: 0, total: 25, done: false },
+      { name: 'Final', weight: 50, obtained: 0, total: 50, done: false },
+    ],
+  },
+];
