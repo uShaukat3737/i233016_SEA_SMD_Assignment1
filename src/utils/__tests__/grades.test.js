@@ -1,4 +1,4 @@
-import { letterFor, requiredOnRemaining, scoreSoFar } from '../grades';
+import { letterFor, projectedSgpa, requiredOnRemaining, scoreSoFar } from '../grades';
 
 const assessments = [
   { name: 'Quizzes', weight: 10, obtained: 8, total: 10, done: true },
@@ -50,5 +50,23 @@ describe('requiredOnRemaining', () => {
   it('returns the percent needed on remaining work', () => {
     // need 74 - 17 = 57 from 75 remaining = 76%
     expect(requiredOnRemaining(assessments, 74)).toEqual({ status: 'achievable', required: 76 });
+  });
+});
+
+describe('projectedSgpa', () => {
+  const graded = (obtained) => [{ name: 'Mid', weight: 20, obtained, total: 100, done: true }];
+
+  it('returns null when no course has graded work', () => {
+    expect(projectedSgpa([{ creditHours: 3, assessments: [] }])).toBeNull();
+  });
+
+  it('weights grade points by credit hours, skipping ungraded courses', () => {
+    const courses = [
+      { creditHours: 3, assessments: graded(90) }, // A = 4.0
+      { creditHours: 1, assessments: graded(75) }, // B = 3.0
+      { creditHours: 4, assessments: [] },
+    ];
+    // (4*3 + 3*1) / 4 = 3.75
+    expect(projectedSgpa(courses)).toBe(3.75);
   });
 });
