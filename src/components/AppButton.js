@@ -26,9 +26,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   primary: { backgroundColor: COLORS.primary },
-  secondary: { backgroundColor: COLORS.primarySoft },
+  secondary: { backgroundColor: COLORS.accentSoft },
   disabled: { opacity: 0.4 },
   pressed: { opacity: 0.75 },
-  label: { color: '#FFFFFF', fontWeight: '600', fontSize: 15 },
+  label: { color: COLORS.onPrimary, fontWeight: '600', fontSize: 15 },
   labelSecondary: { color: COLORS.primary },
 });

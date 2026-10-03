@@ -32,5 +32,5 @@ const styles = StyleSheet.create({
   },
   chipActive: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
   text: { fontSize: 13, color: COLORS.text },
-  textActive: { color: '#FFFFFF', fontWeight: '600' },
+  textActive: { color: COLORS.onPrimary, fontWeight: '600' },
 });

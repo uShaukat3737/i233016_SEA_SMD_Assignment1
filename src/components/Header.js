@@ -20,6 +20,6 @@ const styles = StyleSheet.create({
   back: { paddingRight: SPACING.md },
   backText: { fontSize: 34, lineHeight: 36, color: COLORS.primary },
   titles: { flex: 1 },
-  title: { fontSize: 24, fontWeight: '700', color: COLORS.text },
+  title: { fontSize: 24, fontWeight: '700', color: COLORS.primary },
   subtitle: { fontSize: 14, color: COLORS.muted, marginTop: 2 },
 });

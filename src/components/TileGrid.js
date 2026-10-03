@@ -29,6 +29,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.card,
     borderRadius: RADIUS.md,
     padding: SPACING.md,
+    borderTopWidth: 3,
+    borderTopColor: COLORS.accent,
   },
   pressed: { opacity: 0.7 },
   icon: { fontSize: 24 },

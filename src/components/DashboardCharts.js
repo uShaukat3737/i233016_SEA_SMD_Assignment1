@@ -1,7 +1,7 @@
 import { useWindowDimensions } from 'react-native';
 import { BarChart, LineChart, PieChart } from 'react-native-chart-kit';
 import { MIN_ATTENDANCE } from '../constants/rules';
-import { COLORS, SPACING, STATUS_META } from '../constants/theme';
+import { COLORS, PRIMARY_RGB, SPACING, STATUS_META } from '../constants/theme';
 import { TRANSCRIPT } from '../data/transcript';
 import { attendancePercent, attendanceStatus } from '../utils/attendance';
 import { sgpa } from '../utils/transcript';
@@ -15,10 +15,10 @@ const chartConfig = {
   backgroundGradientFrom: COLORS.card,
   backgroundGradientTo: COLORS.card,
   decimalPlaces: 0,
-  color: (opacity = 1) => `rgba(61, 90, 254, ${opacity})`,
+  color: (opacity = 1) => `rgba(${PRIMARY_RGB}, ${opacity})`,
   labelColor: () => COLORS.muted,
   barPercentage: 0.6,
-  propsForDots: { r: '4' },
+  propsForDots: { r: '5', fill: COLORS.accent, stroke: COLORS.primary, strokeWidth: '1' },
 };
 
 const sgpaConfig = { ...chartConfig, decimalPlaces: 2 };
