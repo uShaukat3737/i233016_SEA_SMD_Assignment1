@@ -2,6 +2,12 @@
 
 An Expo (React Native, JavaScript) app that reimagines the FLEX student portal. It doesn't just show records: it tells students what to do next.
 
+<p align="center">
+  <img src="screenshots/01-dashboard.png" width="220" alt="Dashboard">
+  <img src="screenshots/03-courses.png" width="220" alt="Attendance and marks">
+  <img src="screenshots/12-what-if.png" width="220" alt="What-if planner">
+</p>
+
 ## The problem
 
 FLEX shows raw numbers (*"15 / 20 classes"*, *"Mid 1: 27 / 50"*, *"Challan: Rs 198,000"*). The questions students actually have go unanswered:
@@ -13,6 +19,88 @@ FLEX shows raw numbers (*"15 / 20 classes"*, *"Mid 1: 27 / 50"*, *"Challan: Rs 1
 - **Which courses still need my feedback?**
 
 Guardian brings everything into one place and works these answers out live from the app's data.
+
+## Demo
+
+Screenshots from an iPhone running the app in Expo Go. The blue ⚙️ button in the corner is Expo Go's developer menu, not part of the app.
+
+### 1. Dashboard: one screen that answers "am I OK?"
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/01-dashboard.png" width="260" alt="**Personalised and proactive"></td>
+    <td width="50%" align="center"><img src="screenshots/02-dashboard-charts.png" width="260" alt="**Three `react-native-chart-kit` charts"></td>
+  </tr>
+  <tr>
+    <td valign="top">**Personalised and proactive.** The greeting comes from the `STUDENT` object. Reminder banners are generated from course data: red for the 2 courses below 80% (with how many classes it takes to recover), orange for the 1 course close to the limit. Each tile shows a live hint computed from app state: "2 at risk", "15/18 credits", "CGPA 2.98", "Rs 224,300 due", "6 pending".</td>
+    <td valign="top">**Three `react-native-chart-kit` charts.** The **bar** chart shows attendance per course, with each bar coloured by its status. The **pie** chart shows the safe / caution / at-risk split. The **line** chart shows SGPA per semester, computed from the transcript, with the projected current SGPA as "Now*".</td>
+  </tr>
+</table>
+
+### 2. Attendance & marks: read-only, with advice
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/03-courses.png" width="260" alt="**Every card is generated from `SEED_COURSES`"></td>
+    <td width="50%" align="center"><img src="screenshots/04-courses-at-risk-filter.png" width="260" alt="**Search, filter and sort together"></td>
+  </tr>
+  <tr>
+    <td valign="top">**Every card is generated from `SEED_COURSES`.** Each one has an attendance bar with a black marker at 80%, a status badge, and specific advice: *"Attend the next 5 classes to get back to 80%"*, *"You can miss 1 more class"*. Instructors mark attendance; the app only interprets it. Tap a card to see its course-wise marks.</td>
+    <td valign="top">**Search, filter and sort together.** The *At risk (2)* filter is combined here with the *Credit hours* sort. Filter counts update live from the data, and the list shows an empty state when nothing matches.</td>
+  </tr>
+</table>
+
+### 3. Course registration: rules checked before you tap
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/05-registration.png" width="260" alt="**Credit meter and registered courses"></td>
+    <td width="50%" align="center"><img src="screenshots/06-registration-checks.png" width="260" alt="**Each offered course is validated live by `registrationCheck`"></td>
+  </tr>
+  <tr>
+    <td valign="top">**Credit meter and registered courses.** 15 / 18 credit hours, with a full-time load check against `MIN_CREDITS`. Any registered course can be dropped, which removes it from attendance, feedback and the charts at once (shared state in `App.js`).</td>
+    <td valign="top">**Each offered course is validated live by `registrationCheck`.** CS424 shows *Requires AI201* (prerequisite not on the transcript). CS307 shows *Clashes with CS318 (Mon 08:30)*. Both Register buttons are disabled, while AI201 and SE310 can be registered.</td>
+  </tr>
+</table>
+
+### 4. Transcript: CGPA computed, not stored
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/07-transcript.png" width="260" alt="**CGPA 2"></td>
+    <td width="50%" align="center"><img src="screenshots/08-transcript-failed-course.png" width="260" alt="**Failed courses are handled"></td>
+  </tr>
+  <tr>
+    <td valign="top">**CGPA 2.98, 55 credits earned, 5 semesters.** All three are calculated from the `TRANSCRIPT` array. Semester cards are newest first and expand with an animation to show grades. Each SGPA is credit-weighted.</td>
+    <td valign="top">**Failed courses are handled.** MT206 has an **F** (shown in red) in Spring 2025. It counts as 0 points toward that SGPA and gives no earned credits, and an F never satisfies a prerequisite. The course was repeated in Fall 2025 with a B, and that pass is what counts.</td>
+  </tr>
+</table>
+
+### 5. Fee challans: what you actually owe today
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/09-fees-unpaid.png" width="260" alt="**Status and fines from the due date"></td>
+    <td width="50%" align="center"><img src="screenshots/10-fees-paid.png" width="260" alt="**Payment history"></td>
+  </tr>
+  <tr>
+    <td valign="top">**Status and fines from the due date.** Fall 2026 Tuition is *Overdue*, and its total includes a Rs 800 late fine (Rs 100/day, capped at Rs 3,000). The others are *Due*. The outstanding total adds them all up. *Mark as paid* updates the total and the dashboard tile.</td>
+    <td valign="top">**Payment history.** The *Paid* filter shows earlier challans with their payment dates. Filters reuse the same `ChipGroup` component as the Courses view.</td>
+  </tr>
+</table>
+
+### 6. Feedback and the what-if planner
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="screenshots/11-feedback.png" width="260" alt="**One review per course"></td>
+    <td width="50%" align="center"><img src="screenshots/12-what-if.png" width="260" alt="**"What do I need for a B?"** CS318: 29"></td>
+  </tr>
+  <tr>
+    <td valign="top">**One review per course.** "5 of 6 pending". A submitted course shows its average rating (★ 2.5). Tapping a pending course opens the form: four 1–5 star criteria plus a comment with a live character counter. Submit stays disabled until `validateFeedback` passes.</td>
+    <td valign="top">**"What do I need for a B?"** CS318: 29.3 of 35 graded marks so far (83.7%), and B needs 74%. That means **68.8% on everything left**, which works out to at least 35/50 in Mid 2 and 69/100 in the final. Unreachable targets and already-secured targets get their own messages.</td>
+  </tr>
+</table>
 
 ## Features
 
