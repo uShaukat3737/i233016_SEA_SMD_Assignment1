@@ -14,3 +14,14 @@ export const attendanceStatus = (course) => {
   if (percent < CAUTION_ATTENDANCE) return STATUS.CAUTION;
   return STATUS.SAFE;
 };
+
+// Largest k where attended / (conducted + k) >= MIN. Integer math avoids float drift.
+export const classesCanMiss = ({ conducted, attended }) =>
+  Math.max(0, Math.floor((attended * PERCENT) / MIN_ATTENDANCE) - conducted);
+
+// Smallest n where (attended + n) / (conducted + n) >= MIN.
+export const classesToRecover = ({ conducted, attended }) =>
+  Math.max(
+    0,
+    Math.ceil((MIN_ATTENDANCE * conducted - PERCENT * attended) / (PERCENT - MIN_ATTENDANCE)),
+  );
