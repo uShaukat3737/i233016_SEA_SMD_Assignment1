@@ -24,3 +24,13 @@ export const MAX_CREDITS = 18;
 export const FINE_PER_DAY = 100;
 export const MAX_FINE = 3000;
 export const FEE_STATUS = { PAID: 'paid', DUE: 'due', OVERDUE: 'overdue' };
+
+export const FEEDBACK_CRITERIA = [
+  { key: 'content', label: 'Course content' },
+  { key: 'teaching', label: 'Teaching quality' },
+  { key: 'workload', label: 'Workload balance' },
+  { key: 'materials', label: 'Materials & resources' },
+];
+export const MAX_STARS = 5;
+export const MIN_COMMENT = 15;
+export const MAX_COMMENT = 300;
