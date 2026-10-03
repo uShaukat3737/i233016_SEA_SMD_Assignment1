@@ -1,4 +1,5 @@
 import { GRADE_SCALE } from '../constants/rules';
+import { weightedGpa } from './transcript';
 
 const PERCENT = 100;
 
@@ -29,16 +30,10 @@ export const requiredOnRemaining = (assessments, target) => {
 };
 
 // Credit-weighted GPA from each course's performance so far; ungraded courses are skipped.
-export const projectedSgpa = (courses) => {
-  const graded = courses
-    .map((course) => ({ course, percent: scoreSoFar(course.assessments).percent }))
-    .filter(({ percent }) => percent !== null);
-  if (graded.length === 0) return null;
-
-  const credits = graded.reduce((sum, { course }) => sum + course.creditHours, 0);
-  const points = graded.reduce(
-    (sum, { course, percent }) => sum + letterFor(percent).points * course.creditHours,
-    0,
+export const projectedSgpa = (courses) =>
+  weightedGpa(
+    courses
+      .map((course) => ({ course, percent: scoreSoFar(course.assessments).percent }))
+      .filter(({ percent }) => percent !== null)
+      .map(({ course, percent }) => ({ points: letterFor(percent).points, creditHours: course.creditHours })),
   );
-  return Math.round((points / credits) * 100) / 100;
-};
