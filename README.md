@@ -41,12 +41,14 @@ Screenshots from an iPhone running the app in Expo Go. The blue ⚙️ button in
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="screenshots/03-courses.png" width="260" alt="**Every card is generated from `SEED_COURSES`"></td>
-    <td width="50%" align="center"><img src="screenshots/04-courses-at-risk-filter.png" width="260" alt="**Search, filter and sort together"></td>
+    <td width="33%" align="center"><img src="screenshots/03-courses.png" width="240" alt="Courses list"></td>
+    <td width="33%" align="center"><img src="screenshots/14-course-marks.png" width="240" alt="Course-wise marks"></td>
+    <td width="33%" align="center"><img src="screenshots/04-courses-at-risk-filter.png" width="240" alt="At-risk filter"></td>
   </tr>
   <tr>
-    <td valign="top">**Every card is generated from `SEED_COURSES`.** Each one has an attendance bar with a black marker at 80%, a status badge, and specific advice: *"Attend the next 5 classes to get back to 80%"*, *"You can miss 1 more class"*. Instructors mark attendance; the app only interprets it. Tap a card to see its course-wise marks.</td>
-    <td valign="top">**Search, filter and sort together.** The *At risk (2)* filter is combined here with the *Credit hours* sort. Filter counts update live from the data, and the list shows an empty state when nothing matches.</td>
+    <td valign="top">**Every card is generated from `SEED_COURSES`.** Each one has an attendance bar with a black marker at 80%, a status badge, and specific advice: *"Attend the next 5 classes to get back to 80%"*. Instructors mark attendance; the app only interprets it.</td>
+    <td valign="top">**Tap a card to see its course-wise marks.** CS301 expands with an animation (`LayoutAnimation`): marks so far are 57.4% of what has been graded, with each assessment's weight and score, and *Pending* for Mid 2 and the Final.</td>
+    <td valign="top">**Search, filter and sort together.** *At risk (2)* combined with the *Credit hours* sort. Filter counts update live from the data, and the list shows an empty state when nothing matches.</td>
   </tr>
 </table>
 
@@ -93,12 +95,14 @@ Screenshots from an iPhone running the app in Expo Go. The blue ⚙️ button in
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="screenshots/11-feedback.png" width="260" alt="**One review per course"></td>
-    <td width="50%" align="center"><img src="screenshots/12-what-if.png" width="260" alt="**"What do I need for a B?"** CS318: 29"></td>
+    <td width="33%" align="center"><img src="screenshots/13-feedback-form.png" width="240" alt="Feedback form"></td>
+    <td width="33%" align="center"><img src="screenshots/11-feedback.png" width="240" alt="Feedback submitted"></td>
+    <td width="33%" align="center"><img src="screenshots/12-what-if.png" width="240" alt="What-if planner"></td>
   </tr>
   <tr>
-    <td valign="top">**One review per course.** "5 of 6 pending". A submitted course shows its average rating (★ 2.5). Tapping a pending course opens the form: four 1–5 star criteria plus a comment with a live character counter. Submit stays disabled until `validateFeedback` passes.</td>
-    <td valign="top">**"What do I need for a B?"** CS318: 29.3 of 35 graded marks so far (83.7%), and B needs 74%. That means **68.8% on everything left**, which works out to at least 35/50 in Mid 2 and 69/100 in the final. Unreachable targets and already-secured targets get their own messages.</td>
+    <td valign="top">**The validated form.** Four 1–5 star criteria (from `FEEDBACK_CRITERIA`) and a multiline comment with `maxLength` and a live counter (17/300). Submit stays disabled until `validateFeedback` passes: every criterion rated and at least 15 characters.</td>
+    <td valign="top">**After submitting.** CS302 now shows *Submitted ★ 2.8*, the average of the 3, 3, 2, 3 ratings in the form, and the header count drops to "5 of 6 pending". Each course can only be reviewed once.</td>
+    <td valign="top">**"What do I need for a B?"** CS318: 29.3 of 35 graded marks so far (83.7%), and B needs 74%. That means **68.8% on everything left**: at least 35/50 in Mid 2 and 69/100 in the final. Unreachable and already-secured targets get their own messages.</td>
   </tr>
 </table>
 
