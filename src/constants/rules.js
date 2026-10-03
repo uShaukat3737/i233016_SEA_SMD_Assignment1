@@ -17,3 +17,6 @@ export const GRADE_SCALE = [
   { letter: 'D', min: 50, points: 1.0 },
   { letter: 'F', min: 0, points: 0 },
 ];
+
+export const MIN_CREDITS = 12;
+export const MAX_CREDITS = 18;
