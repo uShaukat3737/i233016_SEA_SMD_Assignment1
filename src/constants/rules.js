@@ -20,3 +20,7 @@ export const GRADE_SCALE = [
 
 export const MIN_CREDITS = 12;
 export const MAX_CREDITS = 18;
+
+export const FINE_PER_DAY = 100;
+export const MAX_FINE = 3000;
+export const FEE_STATUS = { PAID: 'paid', DUE: 'due', OVERDUE: 'overdue' };
