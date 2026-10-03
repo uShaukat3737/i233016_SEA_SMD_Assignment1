@@ -1,31 +1,38 @@
-# Guardian — Attendance & Grade Planner
+# Guardian — Student Portal
 
-An Expo (React Native, JavaScript) app that reimagines the FLEX student portal around the questions students actually ask.
+An Expo (React Native, JavaScript) app that reimagines the FLEX student portal. It doesn't just show records: it tells students what to do next.
 
 ## The problem
 
-FLEX shows raw numbers: *"15 / 20 classes"*, *"Mid 1: 27 / 50"*. It never answers:
+FLEX shows raw numbers (*"15 / 20 classes"*, *"Mid 1: 27 / 50"*, *"Challan: Rs 198,000"*). The questions students actually have go unanswered:
 
-- **Am I about to be short on attendance?** How many more classes can I miss?
-- **I'm already below 80%. How many classes in a row do I need to recover?**
-- **What do I need in my remaining assessments to get a B?**
+- **Am I about to be short on attendance?** How many more classes can I miss, and how do I recover?
+- **What do I need in the final to get a B?**
+- **Can I take this course?** Have I passed its prerequisite? Does it clash with my timetable? Will it put me over the credit limit?
+- **How much do I owe right now, including late fines?**
+- **Which courses still need my feedback?**
 
-Students work these out by hand, often too late. Guardian does the maths live. Every time you mark a class or add a course, the warnings, charts and advice update.
+Guardian brings everything into one place and works these answers out live from the app's data.
 
 ## Features
 
-| View | What it does |
-| --- | --- |
-| **Dashboard** | At-risk warning banner, three stat cards (overall attendance, courses at risk, projected SGPA), and three `react-native-chart-kit` charts: **bar** (attendance per course, coloured by status), **pie** (safe / caution / at-risk split), **line** (SGPA trend plus the projected current SGPA). Shows an empty state when there are no courses. |
-| **My courses** | Search by code or title, filter chips (All / At risk / Caution / Safe, with live counts), and sort chips (lowest attendance, name, credit hours). Each card has an attendance bar with an 80% marker, a status badge, advice such as *"You can miss 2 more classes"*, and **Present / Absent** buttons. Tap a card to expand its marks breakdown (animated with `LayoutAnimation`). There are separate empty states for "no courses" and "no matches". |
-| **Add a course** | A form generated from a `FIELDS` array. It uses built-in `TextInput` props (`keyboardType="number-pad"`, `maxLength`, `autoCapitalize="characters"`) and shows inline errors after you leave a field: required fields, code format, duplicate code, credits 1–4, whole numbers, and attended ≤ held. A live status preview appears before you submit. The submit button is disabled until the form is valid, and a success message shows afterwards. |
-| **What-if planner** | Pick a course and a target grade to see the % you need on everything still ungraded, broken down per assessment (e.g. *"Final: at least 62/100"*). It also handles three other cases: target already secured, target impossible (>100% needed), and no assessments left. |
+All modules open from the dashboard tile grid.
 
-Views are switched with `useState` in `App.js` (`VIEWS` constant). There's **no navigation library and no side or bottom bars**, as the brief requires. Sub-views have a back arrow in the header.
+| Module | What it does |
+| --- | --- |
+| **Dashboard** (personalised) | Greets the student by name and shows roll number, programme and semester. Includes an at-risk attendance banner and stat cards (overall attendance, courses at risk, projected SGPA). A **tile grid** shows live hints such as "2 at risk", "15/18 credits", "CGPA 3.05", "Rs 222,700 due" and "6 pending". The `react-native-chart-kit` charts are a **bar** chart of attendance per course (coloured by status), a **pie** chart of the safe/caution/at-risk split, and a **line** chart of SGPA per semester (computed from the transcript) plus the projected current SGPA. |
+| **Attendance & marks** | Search, filter chips with live counts, and sort chips. Each course card has an attendance bar with an 80% marker, a status badge, advice such as *"You can miss 2 more classes"*, and **Present / Absent** buttons. Tap a card to expand its **course-wise marks** breakdown. |
+| **Course registration** | A credit meter (`MIN_CREDITS` to `MAX_CREDITS`) and a search over offered courses. Each offered course is checked live: *already registered*, *prerequisite not passed* (checked against the transcript), *over the credit limit*, or *timetable clash* (with the clashing course named). Blocked courses show the reason and a disabled button. You can drop registered courses. Registered courses go straight into attendance tracking. |
+| **Transcript** | CGPA, credits earned, and semester cards that expand (newest first) showing course grades and SGPA. Failed courses are highlighted and don't count toward credits earned or prerequisites. |
+| **Fee challans** | The outstanding total including late fines. Each challan is **Paid / Due / Overdue**, computed from today's date, with a fine of `FINE_PER_DAY` per day overdue capped at `MAX_FINE`. Filter chips (All / Unpaid / Paid) and a simulated **Mark as paid** button. |
+| **Course feedback** (validated form) | Shows pending vs submitted feedback per registered course. The form has a **1–5 star rating** for each item in `FEEDBACK_CRITERIA` and a multiline comment with `maxLength` and a live counter. Validation messages: "3 left to rate", "Write at least 15 characters (9 so far)". Submit stays disabled until the form is valid, and a submitted course shows its average rating. |
+| **What-if planner** | Pick a course and a target grade to see the % needed on everything still ungraded, per assessment (e.g. *"Final: at least 62/100"*). It also handles three other cases: target already secured, not reachable, and no assessments left. |
+
+Views are switched with `useState` in `App.js` using the `VIEWS` constant. There's **no navigation library and no side or bottom bars**, as the brief requires. Every sub-view has a back arrow in the header. Every list has an empty state.
 
 ## Status rules
 
-Both thresholds are in `src/constants/rules.js`:
+The attendance thresholds, and every other rule (credit limits, fines, the feedback criteria, the grade scale), are in `src/constants/rules.js`:
 - **At risk:** below `MIN_ATTENDANCE` (80%).
 - **Caution:** below `CAUTION_ATTENDANCE` (85%).
 - **Safe:** everything else.
@@ -35,23 +42,27 @@ The grade letter comes from the `GRADE_SCALE` array.
 ## Project structure
 
 ```
-App.js                    view switching + the single `courses` state and its handlers
-src/constants/            rules.js (thresholds, grade scale), theme.js, views.js
-src/data/                 courses.js (seed data + assessment template), semesters.js
-src/utils/                pure logic: attendance, grades, courseList, summary, validation
+App.js                    view switching + app state (courses, challans, feedback) and handlers
+src/constants/            rules.js (all thresholds/limits), theme.js, views.js
+src/data/                 student, courses, offeredCourses, transcript, challans
+src/utils/                pure logic: attendance, grades, courseList, summary,
+                          registration, transcript, fees, feedback, format
 src/utils/__tests__/      Jest tests for all of the above
-src/components/           reusable UI: CourseCard, ChipGroup, FormField, StatCard, ...
-src/views/                DashboardView, CoursesView, AddCourseView, WhatIfView
+src/components/           reusable UI: CourseCard, OfferedCourseCard, SemesterCard,
+                          ChallanCard, FeedbackForm, StarRating, TileGrid, ChipGroup,
+                          SearchBar, ProgressMeter, StatusBadge, StatCard, ...
+src/views/                Dashboard, Courses, Registration, Transcript, Fees,
+                          Feedback, WhatIf
 ```
 
-**Data flow:** `App.js` owns the `courses` state and passes it down as props, along with `markClass`, `addCourse` and `deleteCourse`. Views keep their own UI state (search text, filter, sort, expanded card, form fields). All calculations are plain functions in `src/utils`, so they're tested separately from the UI.
+**Data flow:** `App.js` owns the shared state (`courses`, `challans`, `feedback`) and passes it down as props, along with the handlers `markClass`, `registerCourse`, `dropCourse`, `payChallan` and `submitFeedback`. Because state is shared, registering a course updates the courses list, the charts, the feedback list and the dashboard tiles together. Views keep their own UI state (search text, filters, sort, expanded card, form fields). All calculations are plain functions in `src/utils`, so they're tested separately from the UI.
 
 ## Run it
 
 ```bash
 npm install
 npx expo start        # scan the QR code with Expo Go (Android / iOS)
-npm test              # 47 unit tests for the logic layer
+npm test              # unit tests for the logic layer
 ```
 
 ## Viva quick-change map
@@ -59,25 +70,34 @@ npm test              # 47 unit tests for the logic layer
 | Requested change | Where |
 | --- | --- |
 | Change the attendance threshold | `MIN_ATTENDANCE` / `CAUTION_ATTENDANCE` in `src/constants/rules.js` |
-| Add a course | Add an object to `SEED_COURSES` in `src/data/courses.js` (or use the form) |
+| Add a registered course | Add an object to `SEED_COURSES` in `src/data/courses.js` (or register one in the app) |
+| Add an offered course | Add an object to `OFFERED_COURSES` in `src/data/offeredCourses.js` |
+| Change the credit limits | `MIN_CREDITS` / `MAX_CREDITS` in `src/constants/rules.js` |
+| Change the late fine | `FINE_PER_DAY` / `MAX_FINE` in `src/constants/rules.js` |
+| Add a feedback criterion | Add `{ key, label }` to `FEEDBACK_CRITERIA` (the form and validation adapt) |
+| Change the comment length rule | `MIN_COMMENT` / `MAX_COMMENT` |
+| Add a transcript semester | Add an entry to `TRANSCRIPT` (CGPA and the line chart update) |
+| Add a dashboard tile | Add an entry to `TILES` in `src/views/DashboardView.js` |
 | Show only low-attendance courses | Change the default filter in `CoursesView`: `useState(ALL)` to `useState(STATUS.RISK)` |
 | Change sorting | Change the default `useState('attendance')`, or edit `SORTERS` in `src/utils/courseList.js` |
-| Handle an empty list | Set `SEED_COURSES` to `[]`. Every view has an empty state. |
+| Handle an empty list | Set `SEED_COURSES` (or `CHALLANS`) to `[]`. Every view has an empty state. |
 | Change the grade scale | `GRADE_SCALE` in `src/constants/rules.js` |
 | Change advice wording | `attendanceAdvice` in `src/utils/attendance.js` |
 
 ## Testing
 
-The logic was written test-first with Jest (`jest-expo` preset). There are 47 tests, covering:
-- the boundaries at 79.9 / 80 / 85%
-- zero classes held
-- the "can miss" and "recover" counts
-- the secured / impossible / none-left what-if cases
-- search and filter combinations, and sorting that doesn't mutate the input
-- every validation error
+The logic was written test-first with Jest (`jest-expo` preset). The tests cover:
+- **Attendance:** the boundaries at 79.9 / 80 / 85%, zero classes held, and the "can miss" and "recover" counts.
+- **Grades:** the secured / impossible / none-left cases.
+- **Registration:** each rule and the order the rules are checked in.
+- **Transcript:** SGPA and CGPA, including F grades.
+- **Fees:** due on the due date itself, overdue, the fine cap, and paid challans.
+- **Feedback:** each validation error.
+- **Course list:** search and filter combinations, and sorting that doesn't mutate the input.
 
 Check the UI by hand in Expo Go:
-1. Mark Absent on a course until it drops below 80%. The badge, advice, banner, bar colour and pie chart should all update.
-2. Submit the form with bad input (`attended > held`, duplicate code). You should see inline errors, and the button should stay disabled.
-3. Remove every course. Each view should show its empty state.
-4. In the what-if planner, pick A on a weak course. It should say the target is not reachable.
+1. Mark Absent on a course until it drops below 80%. The badge, advice, banner, bar colour, pie chart and dashboard tile should all update.
+2. In Registration, CS307 should show a clash with CS318, and CS424 should show "Requires AI201". Register AI201, which brings you to 18 credits; SE310 should then be blocked by the credit limit. Drop a course and it should disappear from Courses and Feedback.
+3. In Fees, the Fall 2026 tuition should be overdue with a fine. Mark it paid: the outstanding total and the dashboard tile should update.
+4. In Feedback, leave a star unrated or write a short comment: the hints should show and submit should stay disabled. Submit valid feedback: the course should show "Submitted ★ x".
+5. Drop every course. Each view should show its empty state.
