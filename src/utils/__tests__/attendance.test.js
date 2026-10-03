@@ -1,5 +1,6 @@
 import {
   attendancePercent,
+  attendanceAdvice,
   attendanceStatus,
   classesCanMiss,
   classesToRecover,
@@ -57,5 +58,25 @@ describe('classesToRecover', () => {
   it('counts consecutive classes needed to get back to the minimum', () => {
     // 6/10 -> 14/18 = 77.7% -> 16/20 = 80%
     expect(classesToRecover({ conducted: 10, attended: 6 })).toBe(10);
+  });
+});
+
+describe('attendanceAdvice', () => {
+  it('tells an at-risk student how many classes to attend', () => {
+    expect(attendanceAdvice({ conducted: 10, attended: 6 })).toBe(
+      'Attend the next 10 classes to get back to 80%',
+    );
+  });
+
+  it('warns when there is no room to miss', () => {
+    expect(attendanceAdvice({ conducted: 10, attended: 8 })).toBe("Don't miss the next class");
+  });
+
+  it('uses singular for one class', () => {
+    expect(attendanceAdvice({ conducted: 9, attended: 8 })).toBe('You can miss 1 more class');
+  });
+
+  it('uses plural for several classes', () => {
+    expect(attendanceAdvice({ conducted: 28, attended: 24 })).toBe('You can miss 2 more classes');
   });
 });
