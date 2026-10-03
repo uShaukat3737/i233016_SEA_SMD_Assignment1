@@ -27,3 +27,18 @@ export const requiredOnRemaining = (assessments, target) => {
   if (required > PERCENT) return { status: 'impossible', required };
   return { status: 'achievable', required };
 };
+
+// Credit-weighted GPA from each course's performance so far; ungraded courses are skipped.
+export const projectedSgpa = (courses) => {
+  const graded = courses
+    .map((course) => ({ course, percent: scoreSoFar(course.assessments).percent }))
+    .filter(({ percent }) => percent !== null);
+  if (graded.length === 0) return null;
+
+  const credits = graded.reduce((sum, { course }) => sum + course.creditHours, 0);
+  const points = graded.reduce(
+    (sum, { course, percent }) => sum + letterFor(percent).points * course.creditHours,
+    0,
+  );
+  return Math.round((points / credits) * 100) / 100;
+};
