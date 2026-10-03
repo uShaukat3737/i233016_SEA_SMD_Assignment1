@@ -20,8 +20,8 @@ All modules open from the dashboard tile grid.
 
 | Module | What it does |
 | --- | --- |
-| **Dashboard** (personalised) | Greets the student by name and shows roll number, programme and semester. Includes an at-risk attendance banner and stat cards (overall attendance, courses at risk, projected SGPA). A **tile grid** shows live hints such as "2 at risk", "15/18 credits", "CGPA 2.98", "Rs 224,300 due" (on 3 Oct 2026; fines grow daily) and "6 pending". The `react-native-chart-kit` charts are a **bar** chart of attendance per course (coloured by status), a **pie** chart of the safe/caution/at-risk split, and a **line** chart of SGPA per semester (computed from the transcript) plus the projected current SGPA. |
-| **Attendance & marks** | Search, filter chips with live counts, and sort chips. Each course card has an attendance bar with an 80% marker, a status badge, advice such as *"You can miss 2 more classes"*, and **Present / Absent** buttons. Tap a card to expand its **course-wise marks** breakdown. |
+| **Dashboard** (personalised) | Greets the student by name and shows roll number, programme and semester. Shows **attendance reminders**: a red banner for courses below 80% and an orange one for courses getting close, each with advice ("Attend the next 3 classes…", "Don't miss the next class"). Also has stat cards (overall attendance, courses at risk, projected SGPA). A **tile grid** shows live hints such as "2 at risk", "15/18 credits", "CGPA 2.98", "Rs 224,300 due" (on 3 Oct 2026; fines grow daily) and "6 pending". The `react-native-chart-kit` charts are a **bar** chart of attendance per course (coloured by status), a **pie** chart of the safe/caution/at-risk split, and a **line** chart of SGPA per semester (computed from the transcript) plus the projected current SGPA. |
+| **Attendance & marks** | Search, filter chips with live counts, and sort chips. Each course card has an attendance bar with an 80% marker, a status badge, and advice such as *"You can miss 2 more classes"*. Attendance is **read-only**: instructors mark it, and the app only interprets it and reminds you. Tap a card to expand its **course-wise marks** breakdown. |
 | **Course registration** | A credit meter (`MIN_CREDITS` to `MAX_CREDITS`) and a search over offered courses. Each offered course is checked live: *already registered*, *prerequisite not passed* (checked against the transcript), *over the credit limit*, or *timetable clash* (with the clashing course named). Blocked courses show the reason and a disabled button. You can drop registered courses. Registered courses go straight into attendance tracking. |
 | **Transcript** | CGPA, credits earned, and semester cards that expand (newest first) showing course grades and SGPA. Failed courses are highlighted and don't count toward credits earned or prerequisites. |
 | **Fee challans** | The outstanding total including late fines. Each challan is **Paid / Due / Overdue**, computed from today's date, with a fine of `FINE_PER_DAY` per day overdue capped at `MAX_FINE`. Filter chips (All / Unpaid / Paid) and a simulated **Mark as paid** button. |
@@ -55,7 +55,7 @@ src/views/                Dashboard, Courses, Registration, Transcript, Fees,
                           Feedback, WhatIf
 ```
 
-**Data flow:** `App.js` owns the shared state (`courses`, `challans`, `feedback`) and passes it down as props, along with the handlers `markClass`, `registerCourse`, `dropCourse`, `payChallan` and `submitFeedback`. Because state is shared, registering a course updates the courses list, the charts, the feedback list and the dashboard tiles together. Views keep their own UI state (search text, filters, sort, expanded card, form fields). All calculations are plain functions in `src/utils`, so they're tested separately from the UI.
+**Data flow:** `App.js` owns the shared state (`courses`, `challans`, `feedback`) and passes it down as props, along with the handlers `registerCourse`, `dropCourse`, `payChallan` and `submitFeedback`. Because state is shared, registering a course updates the courses list, the charts, the feedback list and the dashboard tiles together. Views keep their own UI state (search text, filters, sort, expanded card, form fields). All calculations are plain functions in `src/utils`, so they're tested separately from the UI.
 
 ## Run it
 
@@ -78,6 +78,7 @@ npm test              # unit tests for the logic layer
 | Change the comment length rule | `MIN_COMMENT` / `MAX_COMMENT` |
 | Add a transcript semester | Add an entry to `TRANSCRIPT` (CGPA and the line chart update) |
 | Add a dashboard tile | Add an entry to `TILES` in `src/views/DashboardView.js` |
+| Change a course's attendance | Edit `conducted` / `attended` in `SEED_COURSES` (instructor-marked data) |
 | Show only low-attendance courses | Change the default filter in `CoursesView`: `useState(ALL)` to `useState(STATUS.RISK)` |
 | Change sorting | Change the default `useState('attendance')`, or edit `SORTERS` in `src/utils/courseList.js` |
 | Handle an empty list | Set `SEED_COURSES` (or `CHALLANS`) to `[]`. Every view has an empty state. |
@@ -96,7 +97,7 @@ The logic was written test-first with Jest (`jest-expo` preset). The tests cover
 - **Course list:** search and filter combinations, and sorting that doesn't mutate the input.
 
 Check the UI by hand in Expo Go:
-1. Mark Absent on a course until it drops below 80%. The badge, advice, banner, bar colour, pie chart and dashboard tile should all update.
+1. Change `attended` for a course in `src/data/courses.js` so it drops below 80%. The badge, advice, the red reminder banner, the bar colour, the pie chart and the dashboard tile should all update.
 2. In Registration, CS307 should show a clash with CS318, and CS424 should show "Requires AI201". Register AI201, which brings you to 18 credits; SE310 should then be blocked by the credit limit. Drop a course and it should disappear from Courses and Feedback.
 3. In Fees, the Fall 2026 tuition should be overdue with a fine. Mark it paid: the outstanding total and the dashboard tile should update.
 4. In Feedback, leave a star unrated or write a short comment: the hints should show and submit should stay disabled. Submit valid feedback: the course should show "Submitted ★ x".

@@ -3,12 +3,11 @@ import { MIN_ATTENDANCE } from '../constants/rules';
 import { COLORS, RADIUS, SPACING, STATUS_META } from '../constants/theme';
 import { attendanceAdvice, attendancePercent, attendanceStatus } from '../utils/attendance';
 import { scoreSoFar } from '../utils/grades';
-import { AppButton } from './AppButton';
 import { AssessmentRow } from './AssessmentRow';
 import { ProgressMeter } from './ProgressMeter';
 import { StatusBadge } from './StatusBadge';
 
-export const CourseCard = ({ course, expanded, onToggle, onMark }) => {
+export const CourseCard = ({ course, expanded, onToggle }) => {
   const percent = attendancePercent(course);
   const status = attendanceStatus(course);
   const { color } = STATUS_META[status];
@@ -39,16 +38,6 @@ export const CourseCard = ({ course, expanded, onToggle, onMark }) => {
         </Text>
       </View>
       <Text style={[styles.advice, { color }]}>{attendanceAdvice(course)}</Text>
-
-      <View style={styles.actions}>
-        <AppButton label="✓ Present" onPress={() => onMark(course.id, true)} style={styles.action} />
-        <AppButton
-          label="✗ Absent"
-          variant="secondary"
-          onPress={() => onMark(course.id, false)}
-          style={styles.action}
-        />
-      </View>
 
       {expanded && (
         <View style={styles.details}>
@@ -86,8 +75,6 @@ const styles = StyleSheet.create({
   },
   classes: { fontSize: 13, color: COLORS.muted },
   advice: { fontSize: 14, fontWeight: '600', marginTop: SPACING.sm },
-  actions: { flexDirection: 'row', gap: SPACING.sm, marginTop: SPACING.md },
-  action: { flex: 1, paddingVertical: SPACING.sm },
   details: {
     marginTop: SPACING.md,
     paddingTop: SPACING.md,

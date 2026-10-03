@@ -34,13 +34,6 @@ export const App = () => {
   const [feedback, setFeedback] = useState({});
   const today = todayIso();
 
-  const markClass = (id, present) =>
-    setCourses((current) =>
-      current.map((c) =>
-        c.id === id ? { ...c, conducted: c.conducted + 1, attended: c.attended + (present ? 1 : 0) } : c,
-      ),
-    );
-
   const registerCourse = (offered) => setCourses((current) => [...current, toRegisteredCourse(offered)]);
 
   const dropCourse = (id) => setCourses((current) => current.filter((c) => c.id !== id));
@@ -55,7 +48,7 @@ export const App = () => {
   const renderView = () => {
     switch (view) {
       case VIEWS.COURSES:
-        return <CoursesView courses={courses} onBack={goHome} onNavigate={setView} onMarkClass={markClass} />;
+        return <CoursesView courses={courses} onBack={goHome} onNavigate={setView} />;
       case VIEWS.REGISTRATION:
         return (
           <RegistrationView courses={courses} onRegister={registerCourse} onDrop={dropCourse} onBack={goHome} />

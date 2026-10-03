@@ -1,15 +1,15 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { AttendanceAlerts } from '../components/AttendanceAlerts';
 import { DashboardCharts } from '../components/DashboardCharts';
 import { EmptyState } from '../components/EmptyState';
 import { Header } from '../components/Header';
 import { StatCard } from '../components/StatCard';
 import { TileGrid } from '../components/TileGrid';
-import { MAX_CREDITS, MIN_ATTENDANCE, STATUS } from '../constants/rules';
-import { COLORS, RADIUS, SPACING, STATUS_META } from '../constants/theme';
+import { MAX_CREDITS, STATUS } from '../constants/rules';
+import { COLORS, SPACING, STATUS_META } from '../constants/theme';
 import { VIEWS } from '../constants/views';
 import { STUDENT } from '../data/student';
 import { TRANSCRIPT } from '../data/transcript';
-import { attendanceAdvice, attendanceStatus } from '../utils/attendance';
 import { pendingFeedback } from '../utils/feedback';
 import { outstanding } from '../utils/fees';
 import { formatRupees } from '../utils/format';
@@ -36,19 +36,7 @@ const TILES = [
   { key: VIEWS.WHAT_IF, icon: '🎯', title: 'What-if planner', hint: () => 'Plan your target grade' },
 ];
 
-const RiskBanner = ({ courses }) => (
-  <View style={styles.banner}>
-    <Text style={styles.bannerTitle}>⚠️ {courses.length} course(s) below {MIN_ATTENDANCE}%</Text>
-    {courses.map((c) => (
-      <Text key={c.id} style={styles.bannerLine}>
-        {c.code}: {attendanceAdvice(c)}
-      </Text>
-    ))}
-  </View>
-);
-
 export const DashboardView = ({ courses, challans, feedback, today, onNavigate }) => {
-  const atRisk = courses.filter((c) => attendanceStatus(c) === STATUS.RISK);
   const counts = statusCounts(courses);
   const overall = overallAttendance(courses);
   const projected = projectedSgpa(courses);
@@ -62,7 +50,7 @@ export const DashboardView = ({ courses, challans, feedback, today, onNavigate }
         subtitle={`${STUDENT.rollNo} · ${STUDENT.program} · Semester ${STUDENT.semester}`}
       />
 
-      {atRisk.length > 0 && <RiskBanner courses={atRisk} />}
+      <AttendanceAlerts courses={courses} />
 
       <View style={styles.stats}>
         <StatCard label="Overall attendance" value={overall === null ? '—' : `${overall}%`} />
@@ -93,15 +81,5 @@ export const DashboardView = ({ courses, challans, feedback, today, onNavigate }
 
 const styles = StyleSheet.create({
   content: { padding: SPACING.lg },
-  banner: {
-    backgroundColor: COLORS.riskSoft,
-    borderLeftWidth: 4,
-    borderLeftColor: COLORS.risk,
-    borderRadius: RADIUS.sm,
-    padding: SPACING.md,
-    marginBottom: SPACING.lg,
-  },
-  bannerTitle: { fontWeight: '700', color: COLORS.risk, marginBottom: SPACING.xs },
-  bannerLine: { color: COLORS.text, fontSize: 14 },
   stats: { flexDirection: 'row', gap: SPACING.sm, marginBottom: SPACING.lg },
 });

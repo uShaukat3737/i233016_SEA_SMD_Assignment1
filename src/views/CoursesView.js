@@ -30,7 +30,7 @@ const filterOptions = (courses) => {
   ];
 };
 
-export const CoursesView = ({ courses, onBack, onNavigate, onMarkClass }) => {
+export const CoursesView = ({ courses, onBack, onNavigate }) => {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState(ALL);
   const [sortKey, setSortKey] = useState('attendance');
@@ -67,7 +67,7 @@ export const CoursesView = ({ courses, onBack, onNavigate, onMarkClass }) => {
 
   return (
     <View style={styles.container}>
-      <Header title="My courses" subtitle="Tap Present/Absent after each class" onBack={onBack} />
+      <Header title="My courses" subtitle="Attendance as marked by your instructors" onBack={onBack} />
       <SearchBar value={search} onChangeText={setSearch} placeholder="Search by code or title" />
       <ChipGroup options={filterOptions(courses)} selected={statusFilter} onSelect={setStatusFilter} />
       <View style={styles.sortRow}>
@@ -84,7 +84,6 @@ export const CoursesView = ({ courses, onBack, onNavigate, onMarkClass }) => {
             course={item}
             expanded={item.id === expandedId}
             onToggle={toggleExpanded}
-            onMark={onMarkClass}
           />
         )}
         ListEmptyComponent={emptyState}
