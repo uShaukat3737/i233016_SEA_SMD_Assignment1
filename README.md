@@ -149,6 +149,10 @@ src/views/                Dashboard, Courses, Registration, Transcript, Fees,
 
 **Data flow:** `App.js` owns the shared state (`courses`, `challans`, `feedback`) and passes it down as props, along with the handlers `registerCourse`, `dropCourse`, `payChallan` and `submitFeedback`. Because state is shared, registering a course updates the courses list, the charts, the feedback list and the dashboard tiles together. Views keep their own UI state (search text, filters, sort, expanded card, form fields). All calculations are plain functions in `src/utils`, so they're tested separately from the UI.
 
+## AI usage
+
+Built with Claude (via Claude Code) as a development assistant. See the [AI Usage Report](AI_Usage_Report.pdf) for the prompts used, what I changed, and how everything was verified.
+
 ## Run it
 
 ```bash
