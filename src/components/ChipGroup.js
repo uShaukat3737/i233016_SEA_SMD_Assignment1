@@ -3,7 +3,12 @@ import { COLORS, RADIUS, SPACING } from '../constants/theme';
 
 // options: [{ value, label }]; renders a horizontally scrollable single-select row.
 export const ChipGroup = ({ options, selected, onSelect }) => (
-  <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row}>
+  <ScrollView
+    horizontal
+    showsHorizontalScrollIndicator={false}
+    style={styles.scroll}
+    contentContainerStyle={styles.row}
+  >
     {options.map((option) => {
       const active = option.value === selected;
       return (
@@ -21,7 +26,9 @@ export const ChipGroup = ({ options, selected, onSelect }) => (
 );
 
 const styles = StyleSheet.create({
-  row: { gap: SPACING.sm, paddingVertical: SPACING.xs },
+  // A horizontal ScrollView grows/shrinks with its flex parent by default; pin it to its content height.
+  scroll: { flexGrow: 0, flexShrink: 0 },
+  row: { gap: SPACING.sm, paddingVertical: SPACING.xs, alignItems: 'center' },
   chip: {
     paddingHorizontal: SPACING.md,
     paddingVertical: 6,
