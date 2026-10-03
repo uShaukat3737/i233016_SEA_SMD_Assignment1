@@ -25,3 +25,15 @@ export const classesToRecover = ({ conducted, attended }) =>
     0,
     Math.ceil((MIN_ATTENDANCE * conducted - PERCENT * attended) / (PERCENT - MIN_ATTENDANCE)),
   );
+
+const classWord = (count) => (count === 1 ? 'class' : 'classes');
+
+export const attendanceAdvice = (course) => {
+  if (attendanceStatus(course) === STATUS.RISK) {
+    const needed = classesToRecover(course);
+    return `Attend the next ${needed} ${classWord(needed)} to get back to ${MIN_ATTENDANCE}%`;
+  }
+  const canMiss = classesCanMiss(course);
+  if (canMiss === 0) return "Don't miss the next class";
+  return `You can miss ${canMiss} more ${classWord(canMiss)}`;
+};
